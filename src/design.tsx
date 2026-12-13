@@ -11,8 +11,8 @@ import { useEffect } from 'react';
 import Footer from "./footer";
 import Header from "./header";
 
-import Test from "./test";
-import ThreefoldModule from "./caliRocThreefoldModule";
+// import Test from "./test";
+// import ThreefoldModule from "./caliRocThreefoldModule";
  
 
 const photos = [{src: CircularWide , width:2520, height:2267, alt: 'painting of CircularWide'},
@@ -76,7 +76,7 @@ function handleWindowSizeChange() {
                     <h4>ill add some description to these soon</h4>    
     </div>
 
-        <>
+        {/* <>
             <Test />       
        
             <ThreefoldModule />      
@@ -84,7 +84,7 @@ function handleWindowSizeChange() {
     
     
     
-    
+     */}
 
     
 
