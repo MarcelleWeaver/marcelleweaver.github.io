@@ -11,8 +11,9 @@ import { useEffect } from 'react';
 import Footer from "./footer";
 import Header from "./header";
 
-
-
+import Test from "./test";
+import ThreefoldModule from "./caliRocThreefoldModule";
+ 
 
 const photos = [{src: CircularWide , width:2520, height:2267, alt: 'painting of CircularWide'},
 
@@ -35,7 +36,6 @@ import CircularWide  from './design/CircularWide.png';
 import DefaultWide  from './design/DefaultWide.png';
 
 import gdc  from './design/gdc.jpg';
-
 
 import kabel  from './design/kabel.png';
 
@@ -75,6 +75,19 @@ function handleWindowSizeChange() {
                     <h1>Design</h1>
                     <h4>ill add some description to these soon</h4>    
     </div>
+
+        <>
+            <Test />       
+       
+            <ThreefoldModule />      
+        </>
+    
+    
+    
+    
+
+    
+
         <div id="main">
 
     <RowsPhotoAlbum  
