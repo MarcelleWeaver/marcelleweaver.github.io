@@ -56,7 +56,7 @@ import koi  from './images/koi.png';
 
 
 const photos = [{src: bigHat , width:1582, height:772, alt: 'painting of bigHat'},
-{src: koi , width:794, height:1189, alt: 'painting of koi'},
+{src: koi, width:745, height:1171, alt: 'painting of Koi'},
 
 {src: elliotUni_copy , width:768, height:431, alt: 'painting of elliotUni_copy'},
 
