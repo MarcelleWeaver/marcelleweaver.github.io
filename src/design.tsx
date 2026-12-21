@@ -11,6 +11,9 @@ import { useEffect } from 'react';
 import Footer from "./footer";
 import Header from "./header";
 
+import ModuleTemplate from "./modulesTemplate";
+import ModduleCaliroc from "./moduleCaliroc";
+
 // import Test from "./test";
 // import ThreefoldModule from "./caliRocThreefoldModule";
  
@@ -73,9 +76,16 @@ function handleWindowSizeChange() {
     
     <div id="subtitle">
                     <h1>Design</h1>
-                    <h4>ill add some description to these soon</h4>    
+                    <h4>with descriptions of each project and process</h4>    
     </div>
 
+    <div>
+      <ModuleTemplate />
+
+      <ModduleCaliroc />
+
+
+    </div>
         {/* <>
             <Test />       
        
@@ -88,14 +98,14 @@ function handleWindowSizeChange() {
 
     
 
-        <div id="main">
+        {/* <div id="main">
 
     <RowsPhotoAlbum  
       photos={photos}
       spacing={5} 
       targetRowHeight={1000}
       onClick={({ index }) => setIndex(index)} />
-    </div>
+    </div> */}
     <Lightbox
       styles={{ container: { backgroundColor: "rgba(255, 255, 255, .8)" } }}
       slides={photos}
