@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { supabase } from './utils/supabase';
 
 import { fetchData, type Data } from './api/fetchData';
-import { table } from 'console';
 
 import "./css/network.css"
 
@@ -13,22 +12,99 @@ export default function Main() {
     const tableName = "list_settings"
 
     const [items, setItems] = useState<any[]>([]);
-    
+    const [newTable, setNewTable] = useState(String);
+    const [color, setColor] = useState<string>('#3b82f6');
+
+
+
+
     useEffect(() => {
     FetchData(tableName).then(setItems)
 
     }, [])
 
+  async function handleAddTable() {
+     if (!newTable.trim()) return;
+
+    const { data, error } = await supabase
+      .from('list_settings')
+      .insert({ name: newTable})
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`add table error: ${error.message}`);
+    }
+
+    // Add the newly inserted row (with its database-generated id) to state
+    setItems((prevItems) => [...prevItems, data]);
+    setNewTable('');
+  }
+
+  async function deleteTable( id : number, tableID: number) {
+    const isConfirmed = window.confirm('Are you sure you want to delete this table?');
+    
+    if (isConfirmed) {
+      
+    const { data, error } = await supabase
+        .from('list_settings')
+        .delete()
+        .eq('id', id)
+     
+    if (error) {
+        throw new Error(`fetch error: ${error.message}`);
+    }
+    
+    FetchData(tableName).then(setItems)
+    return data;
+  }
+    }
+
+    
+  async function handleChangeTableColor(tableID: number, color : string ) {
+    const { data, error } = await supabase
+      .from('list_settings')
+      .update({ color: color})
+      .eq('tableID',tableID)
+      .select()
+      setColor(color)
+      FetchData(tableName).then(setItems)
+    }
+   
+  
+    
+    
+
+
 ''
     return (
-        <div> 
-       
+        <div > 
+          <div>
+        <button onClick={handleAddTable}>Add Task</button>
+                <input
+          type="text"
+          value={newTable}
+          onChange={(e) => setNewTable(e.target.value)}
+          placeholder="New table..."
+        />
+
+        </div>
             <ul>
+                
                 {items.map((item : any) => (
                     
-                    <li key={item.id}>
-                    <p>table {item.id}<strong>  {item.name}</strong></p>
-                    
+                    <li key={item.id}  style={{backgroundColor: item.color}}>
+                       <input
+                          type="color"
+                          value={color}
+                          
+                          onChange={(e) => handleChangeTableColor(item.tableID, e.target.value)}
+            
+                       />
+
+
+                    <p>table {item.id}<strong>  {item.name}</strong>   </p> <h3 onClick={() => deleteTable(item.id, item.tableID)}>X</h3>
+                      
                     
                     <TaskList tableID={item.id }/>
 
@@ -38,9 +114,9 @@ export default function Main() {
 
 
         </div>
-    )
+              )
 
-  async function FetchData( tableName:string) {
+  async function FetchData(tableName:string) {
   const { data, error } = await supabase
     .from(tableName)
     .select()
@@ -194,7 +270,7 @@ async function deleteTask( id : number, tableID: number) {
   return (
     <div>
       <div>
-        <div onClick ={() => roll(tableID).then(setNewGambledTask)} >roll button result = {gambledTask}</div>
+        <div onClick ={() => roll(tableID).then(setNewGambledTask)} >roll result = {gambledTask}</div>
 
         <input
           type="text"
@@ -217,54 +293,4 @@ async function deleteTask( id : number, tableID: number) {
     </div>
   );
 }
-
-
-
-// fetch data
-// export async function FetchData( tableName:string) {
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .select()
-    
-
-//   if (error) {
-//     throw new Error(`fetch error: ${error.message}`);
-//   }
-
-//   return data;
-// }
-
-// fetch data
-export async function UpdateData (tableName:string, id: number, update: any) {
-  const { data, error } = await supabase
-    .from(tableName)
-    .update(update)
-    .eq('id', id)
-    .select()
-    .single();
-
-  if (error) {
-    throw new Error(`update error: ${error.message}`);
-  }
-  fetchData(tableName);
-  return data;
-}
-
-
-// delete data
-export async function DeleteData( tableName:string, id: number) {
-  const { data, error } = await supabase
-    .from(tableName)
-    .delete()
-    .eq('id', id)
-    .select()
-    .single()
-
-  if (error) {
-    throw new Error(`fetch error: ${error.message}`);
-  }
-  fetchData(tableName);
-  return data;
-}
-
 

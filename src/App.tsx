@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route,HashRouter } from "react-router";
 import AboutMe from "./aboutMe";
 import Art from "./art";
 import Design from "./design";
+
 import Main from "./network"
 
 function App() {

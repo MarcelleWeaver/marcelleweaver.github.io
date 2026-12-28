@@ -10,3 +10,14 @@ ul {
   padding: 0;       /* Removes default left indentation */
   margin: 0;        /* Removes default top and bottom spacing */
 }
+
+.slide-left {
+	-webkit-animation: slide-left 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+	        animation: slide-left 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@media only screen and (min-width: 601px) {
+  p {
+    
+  }
+}
