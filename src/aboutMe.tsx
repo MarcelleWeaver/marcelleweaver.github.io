@@ -41,7 +41,8 @@ function AboutMe()
                     <div id="aboutMeContainer">
                     <img src={me} alt="a photo of me holding an umbrella in a bike tunnel"/>
                     
-                    <p>I'm Marcelle Weaver a new insect they found on the ground next to a Dominoes. I'm the only extant member of my species, but this has not deterred me in my pursuits of education, art, and making fun little games. I will continue to pursue these goals until someone stops me.</p>
+                    <p>I'm Marcelle Weaver, freelance digital artist and designer. Also many other kinds of artis but that's probabaly not what you're here for.</p>
+
                     </div>
     </div>
 

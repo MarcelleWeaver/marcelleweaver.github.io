@@ -1,0 +1,12 @@
+.task {
+display:flex
+
+}
+
+.App {width: 100%;}
+
+ul {
+  list-style: none; /* Removes bullet points */
+  padding: 0;       /* Removes default left indentation */
+  margin: 0;        /* Removes default top and bottom spacing */
+}
