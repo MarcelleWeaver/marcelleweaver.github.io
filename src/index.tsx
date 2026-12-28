@@ -25,7 +25,7 @@ import Gallery from './App';
 import './css/header_footer.css';
 import './css/styles.css';
 import './css/font.css';
-import './css/modules.css';
+
 
 
 const rootEl = document.getElementById('root');

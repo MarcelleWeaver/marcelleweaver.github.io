@@ -47,7 +47,7 @@
     "prettier": "^3.9.6",
     "shx": "^0.4.0",
     "storybook": "^10.6.0",
-    "storybook-react-rsbuild": "^4.0.1",
+    "storybook-react-rsbuild": "latest",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.67.0"
