@@ -3,8 +3,8 @@ import { supabase } from './utils/supabase';
 
 import { fetchData, type Data } from './api/fetchData';
 
-import "./css/network.css"
 
+import "./css/network.css"
 
 
 export default function Main() {
@@ -93,17 +93,18 @@ export default function Main() {
                 
                 {items.map((item : any) => (
                     
-                    <li key={item.id}  style={{backgroundColor: item.color}}>
-                       <input
+                    <li className="table" key={item.id}  style={{backgroundColor: item.color}}>
+                      
+
+
+                    <div className='tableTitleHolder'> <p> table {item.id}<strong>  {item.name}</strong> </p> 
+                    <p  className="deleteTaskButton" onClick={() => deleteTable(item.id, item.tableID)}>X</p>  
+                    <input
                           type="color"
-                          value={color}
-                          
+                          value={item.color}
                           onChange={(e) => handleChangeTableColor(item.tableID, e.target.value)}
             
-                       />
-
-
-                    <p>table {item.id}<strong>  {item.name}</strong>   </p> <h3 onClick={() => deleteTable(item.id, item.tableID)}>X</h3>
+                       /></div>
                       
                     
                     <TaskList tableID={item.id }/>
@@ -196,7 +197,7 @@ function TaskList({ tableID }: { tableID: number }) {
 
   const [items, setItems] = useState<any[]>([]);
   const [newTask, setNewTask] = useState('');
-const [gambledTask, setNewGambledTask] = useState();
+  const [gambledTask, setNewGambledTask] = useState();
 
     async function roll (tableID: number) {
         // FetchTasks(tableID).then(setItems)
@@ -269,8 +270,8 @@ async function deleteTask( id : number, tableID: number) {
 
   return (
     <div>
-      <div>
-        <div onClick ={() => roll(tableID).then(setNewGambledTask)} >roll result = {gambledTask}</div>
+      <div className='tableControls'>
+        <h3 onClick ={() => roll(tableID).then(setNewGambledTask)} >roll result = {gambledTask}</h3>
 
         <input
           type="text"
@@ -285,8 +286,9 @@ async function deleteTask( id : number, tableID: number) {
         {items.map((item: any) => (
           <li key={item.id} className='task'>
             <p>{item.id}</p>
-            <strong>{item.task}</strong>
-            <p onClick={() => deleteTask(item.id, item.tableID)}>X</p>
+            <p>{item.task}</p>
+            {/* <p className='taskDate'>{item.created_at}</p> */}
+           <p className="deleteTaskButton"><div  onClick={() => deleteTask(item.id, item.tableID)}>X</div></p>
           </li>
         ))}
       </ul>
